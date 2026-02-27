@@ -1,0 +1,17 @@
+{
+  "name": "pcal",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "build": "esbuild src/main.js --bundle --minify --outfile=dist/main.js",
+    "tunnel": "cloudflared tunnel --url http://localhost:5173"
+  },
+  "dependencies": {
+    "@swup/js-plugin": "^3.2.0",
+    "swup": "^4.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
