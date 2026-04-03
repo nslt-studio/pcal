@@ -142,20 +142,25 @@ function initSectionFade() {
 
     // ── Hero: animate video-inner as overview enters from below ──
     if (videoInner) {
-      const heroRect  = hero.getBoundingClientRect()
+      const heroRect       = hero.getBoundingClientRect()
+      const isMobileTablet = window.innerWidth <= 991
+      const naturalW       = naturalWFrac * window.innerWidth
+      const naturalH       = naturalW * 9 / 16
+      const targetW        = isMobileTablet ? window.innerHeight * 16 / 9 : window.innerWidth
+      const targetH        = isMobileTablet ? window.innerHeight           : window.innerWidth * 9 / 16
+
       if (overviewTop >= 0) {
         const progress = Math.max(0, Math.min(1, (heroRect.bottom - overviewTop) / heroRect.height))
-        const naturalW = naturalWFrac * window.innerWidth
-        const w        = naturalW + (window.innerWidth - naturalW) * progress
+        const w        = naturalW + (targetW - naturalW) * progress
+        const h        = naturalH + (targetH - naturalH) * progress
         videoInner.style.width        = `${w}px`
-        videoInner.style.height       = `${w * 9 / 16}px`
+        videoInner.style.height       = `${h}px`
         videoInner.style.opacity      = String(1 - 0.75 * progress)
         videoInner.style.borderRadius = `${initVideoBR * (1 - progress)}px`
         if (overlay) overlay.style.opacity = String(progress)
       } else {
-        const w = window.innerWidth
-        videoInner.style.width        = `${w}px`
-        videoInner.style.height       = `${w * 9 / 16}px`
+        videoInner.style.width        = `${targetW}px`
+        videoInner.style.height       = `${targetH}px`
         videoInner.style.opacity      = '0.25'
         videoInner.style.borderRadius = '0px'
         if (overlay) overlay.style.opacity = '1'
