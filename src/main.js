@@ -1,7 +1,17 @@
 import Swup from 'swup'
 import SwupJsPlugin from '@swup/js-plugin'
+import Lenis from '@studio-freight/lenis'
 import { initHome } from './pages/home.js'
 import { initInformation } from './pages/information.js'
+
+// ─── Lenis ────────────────────────────────────────────────────────
+
+const lenis = new Lenis()
+
+;(function raf(time) {
+  lenis.raf(time)
+  requestAnimationFrame(raf)
+})(performance.now())
 
 // ─── Helpers ──────────────────────────────────────────────────────
 
@@ -114,6 +124,7 @@ initPage()
 updateCurrentLinks()
 
 swup.hooks.on('page:view', () => {
+  lenis.scrollTo(0, { immediate: true })
   initPage()
   updateCurrentLinks()
 })
